@@ -1,0 +1,53 @@
+% Shared layout. Included by book-ro.tex and book-en.tex, which must define:
+%   \booklang  (ro | en)   -> picks recipes/<category>/<recipe>/<booklang>.tex
+%   \booktitle \bookauthor \headertitle
+%   \chrandom \chasian \chdesserts   (chapter titles)
+
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\geometry{a4paper, margin=2.5cm}
+\titleformat{\chapter}{\Huge\bfseries}{\thechapter}{1em}{}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\headertitle}
+\lhead{\leftmark}
+\rfoot{\thepage}
+
+\title{\Huge \textbf{\booktitle}}
+\author{\bookauthor}
+\date{\today}
+
+\newcommand{\recipe}[2]{\input{recipes/#1/#2/\booklang}}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\chapter{\chrandom}
+\recipe{random-food}{fajitas}
+\recipe{random-food}{popcorn-chicken}
+\recipe{random-food}{shrimp-pasta}
+
+\chapter{\chasian}
+\recipe{asian}{chow-mein}
+\recipe{asian}{fried-rice}
+\recipe{asian}{general-tso}
+
+\chapter{\chdesserts}
+\recipe{desserts}{cheesecake}
+\recipe{desserts}{lime-cheesecake}
+\recipe{desserts}{batoane-susan}
+
+\end{document}
