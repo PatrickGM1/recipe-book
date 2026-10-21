@@ -1,91 +1,55 @@
-# 🍳 Patrick's Recipe Book
+# Patrick's Recipe Book
 
-**English** · [Română](#-cartea-de-rețete-a-lui-patrick)
+English | [Română](#cartea-de-rețete-a-lui-patrick)
 
-*"Don't starve."*
+These are the recipes I cook most often, all in one place so they don't get lost. There is a PDF in English and one in Romanian. Both have the same recipes, one per page.
 
-Hi! This is a little cookbook of the dishes Patrick makes most often. Easy, tasty, and written so that anyone can cook them, even on a tired weeknight.
+Open the one you want:
 
-## 📖 Open the book
+- [Recipe book in English](pdf/book-en.pdf)
+- [Cartea de rețete în română](pdf/book-ro.pdf)
 
-Pick your language and click. It opens as a normal PDF you can read on your phone, tablet or computer, or print out and keep in the kitchen.
+If the link only shows a page with a download button, download the file and open it from your downloads folder. It prints fine on A4 if you want a paper copy for the kitchen.
 
-- 🇬🇧 **[Read it in English](pdf/book-en.pdf)**
-- 🇷🇴 **[Citește în română](pdf/book-ro.pdf)**
+## What's in it
 
-*(Tip: if the link only shows a page with a small download button, press it and open the file that downloads.)*
+Random food: fajitas, popcorn chicken, creamy shrimp pasta.
 
-## 🍽️ What's inside
+Asian food: chow mein, fried rice, General Tso's chicken.
 
-### Everyday food
-- **Fajitas**: colorful peppers, tender chicken and beans, wrapped up in a warm tortilla with sour cream.
-- **Pan-Fried Popcorn Chicken**: crispy little golden bites with sesame seeds. Great with a dipping sauce.
-- **Creamy Shrimp Pasta**: shrimp and garlic in a soft, creamy parmesan sauce.
+Desserts: a no-bake cheesecake, a no-bake lime cheesecake, and sesame and honey bars.
 
-### Asian food
-- **Wok Chow Mein**: noodles with beef, pork and crunchy vegetables in a sweet and salty sauce.
-- **Fried Rice**: the best way to use up yesterday's rice. Ready in minutes.
-- **General Tso's Chicken**: crunchy chicken in a sweet, spicy glaze. Perfect with white rice.
+## Before you cook
 
-### Desserts
-- **No-Bake Cheesecake**: creamy, light, with a raspberry top. No oven needed!
-- **No-Bake Lime Cheesecake**: fresh and zesty, just right for summer.
-- **Sesame, Honey and Nut Bars**: crunchy sweet snacks to have with coffee or tea.
+Amounts are in grams and millilitres, so a kitchen scale makes things easier. The cheesecakes need five to six hours in the fridge, so it's best to make them the day before. If something isn't clear, just ask me.
 
-## 👩‍🍳 Cooking from the book
-
-- Every recipe starts with a short description, then the **ingredients**, then the **steps**, and finally a few **tips** if you want to change something.
-- Amounts are in grams and milliliters, so a kitchen scale helps.
-- The cheesecakes need to rest in the fridge for several hours, so make them the day before.
-- Not sure about something? Ask Patrick. 😄
-
-Enjoy, and *poftă bună!* 💛
-
-> Want to add or change a recipe? See [TECHNICAL.md](TECHNICAL.md).
+If you want to add or change a recipe, the notes for that are in [TECHNICAL.md](TECHNICAL.md).
 
 ---
 
-# 🍳 Cartea de Rețete a lui Patrick
+# Cartea de Rețete a lui Patrick
 
-[English](#-patricks-recipe-book) · **Română**
+[English](#patricks-recipe-book) | Română
 
-*„Nu muri de foame."*
+Aici sunt rețetele pe care le gătesc cel mai des, puse la un loc ca să nu se piardă. Există un PDF în engleză și unul în română, cu aceleași rețete, câte una pe pagină.
 
-Bună! Aceasta este o mică carte de bucate cu mâncărurile pe care Patrick le gătește cel mai des. Sunt simple, gustoase și scrise ca oricine să le poată face, chiar și într-o seară obositoare.
+Deschide-l pe cel pe care îl vrei:
 
-## 📖 Deschide cartea
+- [Cartea de rețete în română](pdf/book-ro.pdf)
+- [Recipe book in English](pdf/book-en.pdf)
 
-Alege limba și dă click. Se deschide ca un PDF obișnuit, pe care îl poți citi pe telefon, tabletă sau calculator, sau îl poți printa și ține în bucătărie.
+Dacă linkul arată doar o pagină cu un buton de descărcare, descarcă fișierul și deschide-l din folderul de descărcări. Se poate printa fără probleme pe A4, dacă vrei o copie pe hârtie pentru bucătărie.
 
-- 🇷🇴 **[Citește în română](pdf/book-ro.pdf)**
-- 🇬🇧 **[Read it in English](pdf/book-en.pdf)**
+## Ce găsești în carte
 
-*(Sfat: dacă linkul arată doar o pagină cu un buton mic de descărcare, apasă pe el și deschide fișierul descărcat.)*
+Random food: fajitas, popcorn chicken, paste cu creveți în sos cremos.
 
-## 🍽️ Ce găsești înăuntru
+Mâncare asiatică: chow mein, fried rice, pui General Tso.
 
-### Mâncare de zi cu zi
-- **Fajitas**: ardei colorați, pui fraged și fasole, într-o tortilla caldă, cu smântână.
-- **Popcorn Chicken la Tigaie**: bucățele aurii și crocante, cu semințe de susan. Foarte bune cu un sos de înmuiat.
-- **Paste cu Creveți în Sos Cremos**: creveți cu usturoi într-un sos fin de smântână și parmezan.
+Deserturi: cheesecake fără coacere, lime cheesecake fără coacere și batoane cu susan și miere.
 
-### Mâncare asiatică
-- **Chow Mein la Wok**: tăieței cu vită, porc și legume crocante, într-un sos dulce-sărat.
-- **Fried Rice**: cea mai bună idee pentru orezul rămas de ieri. Gata în câteva minute.
-- **Pui General Tso**: pui crocant într-o glazură dulce-picantă. Perfect cu orez alb.
+## Înainte să gătești
 
-### Deserturi
-- **Cheesecake Fără Coacere**: cremos, ușor, cu zmeură deasupra. Nu ai nevoie de cuptor!
-- **Lime Cheesecake (Fără Coacere)**: răcoritor și proaspăt, numai bun pentru vară.
-- **Batoane cu Susan, Miere și Nuci**: gustări dulci și crocante, bune lângă o cafea sau un ceai.
+Cantitățile sunt în grame și mililitri, așa că un cântar de bucătărie ajută. Cheesecake-urile trebuie să stea cinci-șase ore la frigider, deci cel mai bine e să le faci cu o zi înainte. Dacă ceva nu e clar, întreabă-mă.
 
-## 👩‍🍳 Cum gătești din carte
-
-- Fiecare rețetă începe cu o scurtă descriere, apoi **ingredientele**, apoi **pașii** și, la final, câteva **sugestii** dacă vrei să schimbi ceva.
-- Cantitățile sunt în grame și mililitri, așa că un cântar de bucătărie te ajută.
-- Cheesecake-urile trebuie să stea câteva ore la frigider, așa că fă-le cu o zi înainte.
-- Nu ești sigură de ceva? Întreabă-l pe Patrick. 😄
-
-Poftă bună! 💛
-
-> Vrei să adaugi sau să schimbi o rețetă? Vezi [TECHNICAL.md](TECHNICAL.md).
+Dacă vrei să adaugi sau să schimbi o rețetă, explicațiile sunt în [TECHNICAL.md](TECHNICAL.md).
