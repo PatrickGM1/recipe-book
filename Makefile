@@ -6,10 +6,10 @@ pdf/%.pdf: build/%.pdf
 	mkdir -p pdf
 	cp $< $@
 
-# build/fonts links back to fonts/ because xdvipdfmx runs inside build/
-build/%.pdf: %.tex common.tex $(wildcard recipes/*/*/*.tex)
+# xdvipdfmx runs inside build/, so link the folders it reads from there
+build/%.pdf: %.tex common.tex style.tex $(wildcard pictures/* recipes/*/*.* recipes/*/*/*.*)
 	mkdir -p build
-	ln -sfn ../fonts build/fonts
+	ln -sfn ../fonts ../pictures ../recipes build/
 	latexmk -xelatex -interaction=nonstopmode -outdir=build $<
 
 clean:

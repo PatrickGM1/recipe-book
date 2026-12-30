@@ -1,10 +1,10 @@
 # Technical notes
 
-The book is LaTeX, built with XeLaTeX into two PDFs (English and Romanian).
+The book is LaTeX, built with XeLaTeX into two PDFs (English and Romanian). To add a recipe or a picture, see [ADDING-RECIPES.md](ADDING-RECIPES.md).
 
 ## Building
 
-Needs `xelatex`, `latexmk`, `make`, the `romanian` and `english` babel languages (TeX Live) and the Lato font installed. EB Garamond is bundled in `fonts/`.
+Needs `xelatex`, `latexmk`, `make`, the `romanian` and `english` babel languages (TeX Live) installed. All fonts are bundled in `fonts/` (Open Font License, texts next to them).
 
 ```bash
 make        # builds build/ and copies the PDFs to pdf/
@@ -16,49 +16,19 @@ Output: `pdf/book-en.pdf` and `pdf/book-ro.pdf`.
 ## Layout of the repo
 
 ```
-book-en.tex / book-ro.tex   language, title, header, chapter names, recipe labels
-common.tex                  design, and the list of chapters and recipes
-fonts/                      EB Garamond
-recipes/<category>/<recipe>/en.tex, ro.tex
+book-en.tex / book-ro.tex   language, title, chapter names
+common.tex                  shared pieces, and the list of chapters and recipes
+style.tex                   the look: fonts, colours, page layouts
+pictures/                   cover picture and picture credits
+recipes/<category>/         chapter picture
+recipes/<category>/<name>/  one recipe: en.tex, ro.tex, photo.jpg, photo-twoink.png
+tools/twoink.py             turns photos into the orange and blue dots the book prints
+tools/find_photos.py        searches for photos the book may use
+fonts/                      bundled fonts
 ```
 
-## Adding a recipe
+The book prints only the `-twoink.png` files. The `.jpg` next to each one is the photo it was made from.
 
-1. Create `recipes/<category>/<name>/` with `en.tex` and `ro.tex`.
-2. Write each file like this (the ingredients block must come before the method block, tips are optional):
+## Changing the look
 
-   ```latex
-   \begin{recipe}{Title}
-
-   \begin{intro}
-   One or two sentences.
-   \end{intro}
-
-   \begin{ingredients}
-   \ingroup{For the base}
-   \begin{itemize}
-     \item 250 g flour
-   \end{itemize}
-   \end{ingredients}
-
-   \begin{method}
-   \begin{enumerate}
-     \item \textbf{Step name:} What to do.
-   \end{enumerate}
-   \end{method}
-
-   \begin{tips}
-   Optional notes.
-   \end{tips}
-
-   \end{recipe}
-   ```
-
-3. Add `\includerecipe{<category>}{<name>}` to `common.tex` under the right chapter.
-4. Run `make`.
-
-Each recipe starts on a new page. If one runs past a page it flows onto the next, so check the PDF.
-
-New chapter: add a `\chapter{\chname}` in `common.tex` and define `\chname` in both `book-en.tex` and `book-ro.tex`.
-
-The recipe headings (Ingredients, Instructions, Tips) come from `\lblingredients`, `\lblmethod` and `\lbltips` in the two `book-*.tex` files, so the recipe files don't repeat them.
+Everything is in `style.tex`. The two ink colours are there and also at the top of `tools/twoink.py`; change both, then run the tool again.

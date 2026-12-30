@@ -1,0 +1,65 @@
+% Two inks: the book as it would come off an office duplicator with an orange
+% and a blue drum. Nothing on the page is any other colour.
+% Pictures are made from photo.jpg by tools/twoink.py; run it after changing one.
+
+\setmainfont{Karrik-Regular.ttf}[Path=fonts/, BoldFont=Karrik-Regular.ttf, ItalicFont=Karrik-Italic.ttf]
+\newfontfamily\typed{CourierPrime-Regular.ttf}[Path=fonts/, Ligatures=TeX, BoldFont=CourierPrime-Bold.ttf]
+\geometry{top=17mm, bottom=20mm, left=18mm, right=18mm, headheight=0pt, headsep=0pt, footskip=10mm}
+\definecolor{orangeink}{HTML}{FF6C2F}
+\definecolor{blueink}{HTML}{3255A4}
+\AtBeginDocument{\color{blueink}\fontsize{10}{13.5}\selectfont}
+% the default compression level (9) takes minutes on the dot patterns
+\AtBeginDocument{\special{dvipdfmx:config z 6}}
+\rfoot{\color{blueink}\typed\thepage}
+
+\newcommand{\ingroup}[1]{\par\addvspace{6.75pt}{\typed\bfseries#1}\par}
+\setlist[itemize]{label={}, leftmargin=4mm, itemindent=-4mm, labelwidth=0pt, labelsep=0pt, noitemsep}
+\setlist[enumerate]{label={\color{orangeink}\fontsize{17}{13.5}\selectfont\arabic*}, leftmargin=9mm,
+  labelwidth=8mm, labelsep=1mm, align=left, itemsep=5pt}
+
+% The tip goes under the shorter column, and the picture takes whatever height
+% the words leave free, so no two pages match.
+\newsavebox{\wordsbox}\newsavebox{\leftbox}\newsavebox{\rightbox}\newsavebox{\tipbox}
+\newcommand{\typedtext}{\typed\fontsize{9.5}{13.5}\selectfont}
+\newlength{\pictureheight}
+\newcommand{\renderrecipe}{%
+  \sbox{\leftbox}{\begin{minipage}[t]{60mm}\raggedright\typedtext\vspace{0pt}\recipeingredients\end{minipage}}%
+  \sbox{\rightbox}{\begin{minipage}[t]{106mm}\raggedright\vspace{0pt}\recipeintro\par\vspace{9pt}\recipemethod\end{minipage}}%
+  \sbox{\tipbox}{\iftips{\begin{minipage}[t]{60mm}\raggedright\typedtext\vspace{0pt}\recipetips\end{minipage}}}%
+  \sbox{\wordsbox}{\parbox[t]{174mm}{%
+    {\fontsize{50}{47}\selectfont\raggedright\hyphenpenalty=10000 \recipetitle\par}\vspace{6mm}%
+    \ifdim\dimexpr\ht\leftbox+\dp\leftbox+\ht\tipbox+\dp\tipbox\relax<\dimexpr\ht\rightbox+\dp\rightbox\relax
+      \begin{minipage}[t]{60mm}\vspace{0pt}\usebox\leftbox\par\vspace{13.5pt}\usebox\tipbox\end{minipage}\hfill
+      \begin{minipage}[t]{106mm}\raggedright\vspace{0pt}\usebox\rightbox\end{minipage}%
+    \else
+      \begin{minipage}[t]{60mm}\vspace{0pt}\usebox\leftbox\end{minipage}\hfill
+      \begin{minipage}[t]{106mm}\raggedright\vspace{0pt}\usebox\rightbox\iftips{\par\vspace{9pt}\typedtext\recipetips\par}\end{minipage}%
+    \fi}}%
+  \setlength{\pictureheight}{\dimexpr\paperheight-20mm-8mm-\ht\wordsbox-\dp\wordsbox\relax}%
+  \ifdim\pictureheight<40mm \PackageWarning{recipe-book}{\recipename: too long for a page with a picture}\fi
+  % no picture yet: a plain orange block
+  \IfFileExists{\recipedir/photo-twoink.png}
+    {\sbox{\picbox}{\picturebox{\recipedir/photo-twoink}{\paperwidth}{\pictureheight}}}
+    {\sbox{\picbox}{\tikz\fill[orangeink] (0,0) rectangle (\paperwidth,\pictureheight);}}%
+  \onpage{0,0}{\usebox{\picbox}}%
+  \onpage{18mm,-\pictureheight-8mm}{\usebox{\wordsbox}}%
+  \null\clearpage}
+
+\newcommand{\renderchapter}[2]{\thispagestyle{empty}%
+  \fullpicture{recipes/#1/chapter-twoink}%
+  \onpage{18mm,-15mm}{\color{white}\fontsize{88}{80}\selectfont\parbox[t]{174mm}{\raggedright\hyphenpenalty=10000 #2}}%
+  \null\clearpage}
+
+\newcommand{\coverpage}{%
+  \sbox{\picbox}{\picturebox{pictures/cover-twoink}{\paperwidth}{200mm}}\onpage{0,-97mm}{\usebox{\picbox}}%
+  \onpage{17mm,-15mm}{\fontsize{92}{80}\selectfont\parbox[t]{180mm}{\raggedright\hyphenpenalty=10000 \booktitle}}%
+  \onpage{18mm,-83mm}{\typed\fontsize{15}{18}\selectfont\bookauthor}%
+  \null}
+
+\newcommand{\rendertoc}[2]{\thispagestyle{empty}{\fontsize{50}{47}\selectfont#1\par}\vspace{12mm}%
+  {\typed\fontsize{13}{20}\selectfont#2}}
+\newcommand{\tocchapter}[2]{\par\addvspace{20pt}{\bfseries#1\par}}
+\newcommand{\tocrecipe}[2]{\noindent\hbox to \linewidth{#1 \color{orangeink}\dotfill\color{blueink} #2}\par}
+
+\newcommand{\credits}{\clearpage{\fontsize{50}{47}\selectfont\lblpictures\par}\vspace{12mm}%
+  {\typedtext\raggedright\input{pictures/credits}\par}}
